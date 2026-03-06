@@ -66,34 +66,12 @@ body::after {
     0;
 }
 
-.hero {
-  margin-bottom: 24px;
-  animation: rise 500ms ease-out;
-}
-
-.eyebrow,
 .section-title {
   margin: 0 0 10px;
   text-transform: uppercase;
   letter-spacing: 0.18em;
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--muted);
-}
-
-h1 {
-  margin: 0;
-  max-width: 10ch;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(2.4rem, 6vw, 4.9rem);
-  line-height: 0.98;
-}
-
-.intro {
-  max-width: 48ch;
-  margin: 18px 0 0;
-  font-size: 1.05rem;
-  line-height: 1.6;
   color: var(--muted);
 }
 
@@ -313,15 +291,6 @@ textarea:focus {
 
   .panel {
     padding: 18px;
-  }
-
-  .hero {
-    margin-bottom: 18px;
-  }
-
-  h1 {
-    max-width: 12ch;
-    font-size: clamp(2.2rem, 12vw, 3.4rem);
   }
 
   textarea {
