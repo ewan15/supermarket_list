@@ -12,6 +12,8 @@ const emptyState = document.querySelector("#empty-state");
 
 let items = loadItems();
 
+items = orderItems(items);
+
 function loadItems() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -23,6 +25,22 @@ function loadItems() {
 
 function saveItems() {
   window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+
+function orderItems(list) {
+  const activeItems = [];
+  const checkedItems = [];
+
+  for (const item of list) {
+    if (item.checked) {
+      checkedItems.push(item);
+      continue;
+    }
+
+    activeItems.push(item);
+  }
+
+  return [...activeItems, ...checkedItems];
 }
 
 function normaliseLines(text) {
@@ -53,6 +71,7 @@ function render() {
     checkbox.setAttribute("aria-label", `Mark ${item.label} as picked up`);
     checkbox.addEventListener("change", () => {
       item.checked = checkbox.checked;
+      items = orderItems(items);
       saveItems();
       render();
     });
@@ -86,7 +105,7 @@ function render() {
 
 function replaceItems() {
   const nextItems = normaliseLines(listInput.value);
-  items = nextItems;
+  items = orderItems(nextItems);
   saveItems();
   render();
 }
@@ -97,7 +116,7 @@ function appendItems() {
     return;
   }
 
-  items = [...items, ...nextItems];
+  items = orderItems([...items, ...nextItems]);
   saveItems();
   render();
   listInput.value = "";
